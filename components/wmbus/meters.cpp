@@ -74,6 +74,9 @@ DriverInfo* lookupDriver(string name)
 
 vector<DriverInfo*>& allDrivers()
 {
+    // Driver translation units may be filtered out or not registered yet.
+    // Always ensure the registry exists before returning the list.
+    verifyDriverLookupCreated();
     return *registered_drivers_list_;
 }
 
