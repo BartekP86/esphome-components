@@ -447,21 +447,7 @@ namespace wmbus {
     // LOG_PIN("    CS Pin:   ", this->spi_conf_.cs);
     // LOG_PIN("    GDO0 Pin: ", this->spi_conf_.gdo0);
     // LOG_PIN("    GDO2 Pin: ", this->spi_conf_.gdo2);
-    std::string drivers;
-for (DriverInfo* p : allDrivers()) {
-  if (p != nullptr) {
-    if (!drivers.empty()) {
-      drivers += ", ";
-    }
-    drivers += p->name().str();
-  }
-}
-
-if (drivers.empty()) {
-  drivers = "No drivers registered";
-}
-
-ESP_LOGCONFIG(TAG, "  Available drivers: %s", drivers.c_str());
+ ESP_LOGCONFIG(TAG, "  Driver list output disabled for diagnostics");
     for (const auto &ele : this->wmbus_listeners_) {
       ele.second->dump_config();
     }
