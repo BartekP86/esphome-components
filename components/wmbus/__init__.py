@@ -199,11 +199,14 @@ async def to_code(config):
     cg.add_library("SPI", None)
     # Patched SmartRC CC1101 driver is compiled from local component sources.
 
-    cg.add_platformio_option("build_src_filter", ["+<*>", "-<.git/>", "-<.svn/>"])
-
+    # Set the source filter once. Repeated calls for the same PlatformIO option
+    # overwrite one another and can leave the driver translation units out.
+    src_filter = ["+<*>", "-<.git/>", "-<.svn/>"]
     if config[CONF_ALL_DRIVERS]:
-        cg.add_platformio_option("build_src_filter", ["+<**/wmbus/driver_*.cpp>"])
+        src_filter.append("+<**/wmbus/driver_*.cpp>")
     else:
-        cg.add_platformio_option("build_src_filter", ["-<**/wmbus/driver_*.cpp>"])
-
-    cg.add_platformio_option("build_src_filter", ["+<**/wmbus/driver_unknown.cpp>"])
+        src_filter.extend([
+            "-<**/wmbus/driver_*.cpp>",
+            "+<**/wmbus/driver_unknown.cpp>",
+        ])
+    cg.add_platformio_option("build_src_filter", src_filter)
